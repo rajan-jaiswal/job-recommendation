@@ -1,13 +1,20 @@
 """
 API Configuration for Job Search Services
 Store your API keys here for real job search functionality
+
+SECURITY NOTE: For production, use environment variables instead of hardcoding keys.
+Set environment variables like: export RAPIDAPI_KEY="your_key_here"
 """
+
+import os
 
 # Job Search API Configuration
 # Get your API keys from the respective services
+# Priority: Environment variables > Hardcoded values (for local dev only)
 
 # RapidAPI Keys (for JSearch and Indeed APIs)
-RAPIDAPI_KEY = "43774399d4msh623b25b4b75f9d5p1cbae2jsn5b099e5e9e62"
+# Use environment variable if available, otherwise use local dev key
+RAPIDAPI_KEY = os.getenv('RAPIDAPI_KEY', "43774399d4msh623b25b4b75f9d5p1cbae2jsn5b099e5e9e62")
 
 # JSearch API Configuration
 JSEARCH_API_KEY = RAPIDAPI_KEY

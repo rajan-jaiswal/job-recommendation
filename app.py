@@ -14,13 +14,16 @@ from job_search_service import JobSearchService
 app = Flask(__name__)
 CORS(app)
 
-# Configuration for file uploads
+# Configuration for file uploads (disabled for Vercel - ephemeral storage)
+# For production, use cloud storage like AWS S3, Google Cloud Storage, or Azure Blob Storage
 UPLOAD_FOLDER = 'uploads'
 ALLOWED_EXTENSIONS = {'pdf', 'docx'}
 MAX_FILE_SIZE = 16 * 1024 * 1024  # 16MB
 
-# Create upload directory if it doesn't exist
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+# Only create upload directory locally (for development)
+# On Vercel, this directory will be ephemeral and won't persist
+if os.environ.get('FLASK_ENV') != 'production':
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = MAX_FILE_SIZE
